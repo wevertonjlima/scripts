@@ -847,9 +847,9 @@ mod6_sssdoptimal() {
     echo "    [  *  ] Aplicando ajustes de performance no SSSD..."
     sudo systemctl stop sssd &>/dev/null
     
-    # Remove FQDN e melhora o cache
+	# Remove FQDN, configura profundidade de aninhamento de grupos e melhora o cache
     sudo sed -i 's/use_fully_qualified_names = True/use_fully_qualified_names = False/' "$SSSD_CONF"
-    sudo sed -i '/^\[domain\//a enumerate = False\nentry_cache_timeout = 5400' "$SSSD_CONF"
+    sudo sed -i '/^\[domain\//a enumerate = False\nentry_cache_timeout = 5400\nldap_group_nesting_level = 5' "$SSSD_CONF"
     
     sudo chmod 600 "$SSSD_CONF"
     sudo systemctl start sssd
