@@ -1,0 +1,116 @@
+@echo off
+rem ==============================================================================
+rem Script: Criar-ArquivosAntigosTeste.bat
+rem Funcao: Criar arquivos de teste com marcas temporais retroativas via CMD
+rem 
+rem IMPORTANTE: Ao realizar qualquer alteracao na logica ou compatibilidade, 
+rem atualize a variavel ScriptVersion abaixo e a data do LOG de alteracoes.
+rem O versionamento semantico deve estar ajustado para seguir a progressao 
+rem decimal (1.0.x para correcoes/ajustes e 1.x.0 para novas funcionalidades).
+rem
+rem Versao Inicial: 1.0.0
+rem Informar ultima alteracao: 2026-08-18 (Revisao de compatibilidade estrita CMD)
+rem ==============================================================================
+
+setlocal EnableDelayedExpansion
+
+rem --- [0] METADADOS E VERSAO ---
+set "ScriptVersion=1.0.0"
+
+rem --- [1] BANNER E CABECALHO ---
+cls
+echo ==============================================================================
+echo       GERADOR DE ARQUIVOS DE TESTE PARA AMBIENTES DE ARQUIVAMENTO (CMD)
+echo       Versao do Script: %ScriptVersion%
+echo ==============================================================================
+echo.
+
+rem --- [2] AVISO DE RISCO E CONFIRMACAO ---
+echo [AVISO DE RISCO]
+echo Este script altera TEMPORARIAMENTE o relogio do sistema operacional para
+echo gravar os metadados de data retroativos nos arquivos criados.
+echo.
+echo ATENCAO: A alteracao de data pode causar falhas temporarias de autenticacao
+echo Kerberos caso o computador esteja ingressado em um dominio Active Directory (AD DS).
+echo.
+
+set /p "CONFIRM=Deseja continuar com a execucao? (S/N): "
+if /i "[%CONFIRM%]" NEQ "[S]" (
+    echo.
+    echo Operacao cancelada pelo usuario.
+    goto :END
+)
+
+echo.
+
+rem --- [3] SOLICITACAO DE ENTRADA ---
+:INPUT_DATE
+echo Informe a data que os arquivos terao no formato dd/mm/yyyy:
+set /p "USER_DATE=> "
+
+rem Validacao simples do tamanho da string de data
+if "%USER_DATE:~9,1%"=="" goto INVALID_DATE
+if NOT "%USER_DATE:~10,1%"=="" goto INVALID_DATE
+goto INPUT_QTY
+
+:INVALID_DATE
+echo [ERRO] Formato de data invalido. Certifique-se de usar o formato dd/mm/yyyy.
+echo.
+goto INPUT_DATE
+
+:INPUT_QTY
+echo.
+echo Deseja criar quantos arquivos? (escolha entre 1 a 10)
+set /p "USER_QTY=> "
+
+rem Validacao numerica do intervalo
+if %USER_QTY% LSS 1 goto INVALID_QTY
+if %USER_QTY% GTR 10 goto INVALID_QTY
+goto PROCESS
+
+:INVALID_QTY
+echo [ERRO] Quantidade invalida. Escolha um numero inteiro entre 1 e 10.
+echo.
+goto INPUT_QTY
+
+:PROCESS
+rem --- [4] CAPTURA E ALTERACAO DA DATA DO SISTEMA ---
+set "EXEC_PATH=%~dp0"
+set "ORIGINAL_DATE=%date%"
+
+echo.
+echo ==============================================================================
+echo Caminho de execucao: %EXEC_PATH%
+echo Alterando relogio do sistema para: %USER_DATE%
+echo ==============================================================================
+
+rem Altera a data do sistema operacional
+date %USER_DATE%
+
+rem --- [5] CRIACAO DOS ARQUIVOS EM LOTE ---
+for /l %%I in (1, 1, %USER_QTY%) do (
+    set "INDEX=0%%I"
+    set "INDEX=!INDEX:~-2!"
+    
+    set "FILE_NAME=FilenameTest-!INDEX!.log"
+    set "FULL_PATH=%EXEC_PATH%!FILE_NAME!"
+
+    rem Aloca o arquivo diretamente na tabela MFT via fsutil
+    fsutil file createnew "!FULL_PATH!" 1024 >nul 2>&1
+    
+    if !errorlevel! EQU 0 (
+        echo [OK] Arquivo criado: !FILE_NAME!
+    ) else (
+        echo [ERRO] Falha ao criar o arquivo: !FILE_NAME!
+    )
+)
+
+rem --- [6] RESTAURACAO DA DATA E FINALIZACAO ---
+echo Restaurando data original do sistema (%ORIGINAL_DATE%)...
+date %ORIGINAL_DATE%
+
+echo.
+echo Processo concluido com sucesso!
+
+:END
+endlocal
