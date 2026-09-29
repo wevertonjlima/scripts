@@ -186,7 +186,7 @@ Lista das contas UPNs e Características Inativas e Desabilitadas:
 | Igor.Setembro@acme.corp  | Nao     | Nao          | 29/09/2026    | 01/09/2026  |
 
 [picture_01]
-![[Pasted image 20260929131611.png]]
+<img width="660" height="335" alt="image" src="https://github.com/user-attachments/assets/04e8a993-d16c-4bcc-b868-0f0c9640aa37" />
 
 
 
@@ -228,7 +228,8 @@ CD C:\Temp\AUDCID_90dias
 ```
 
 [picture_02]
-![[Pasted image 20260929115814.png]]
+<img width="841" height="392" alt="image" src="https://github.com/user-attachments/assets/eea07356-b1f2-4d13-bd09-70c60c5e4ddf" />
+
 
 
 **4.2.4. Interaja com o script:**
@@ -242,7 +243,8 @@ CD C:\Temp\AUDCID_90dias
 | Sumário     | Visualize o resumo A/B/C/D e os caminhos completos dos arquivos   |
 
 [picture_03]
-![[Pasted image 20260929115920.png]]
+<img width="1026" height="675" alt="image" src="https://github.com/user-attachments/assets/2f1ebc28-5045-4fb6-93c8-854103c99c47" />
+
 
 
 **4.2.5. Localize os arquivos gerados:**
@@ -253,7 +255,8 @@ C:\Temp\AUDCID_90dias\acme.labs\
 
 
 [picture_04]
-![[Pasted image 20260929120012.png]]
+<img width="993" height="503" alt="image" src="https://github.com/user-attachments/assets/094346be-7b4f-4bbf-983d-63a12e658512" />
+
 
 
 
@@ -277,7 +280,8 @@ Os resultados abaixo foram extraídos da homologação em ambiente controlado (`
 ### 5.1 Sumário Console
 
 [picture_05]
-![[Pasted image 20260929132506.png]]
+<img width="1017" height="672" alt="image" src="https://github.com/user-attachments/assets/afb4f2f0-6f76-4a33-93b1-6d1ba5c1c2cf" />
+
 
 **Leitura:**
 
@@ -293,7 +297,8 @@ Os resultados abaixo foram extraídos da homologação em ambiente controlado (`
 
 Layout gerado:
 [picture_06]
-![[Pasted image 20260929132641.png]]
+<img width="1116" height="272" alt="image" src="https://github.com/user-attachments/assets/d84dc7da-41f3-46fe-b1c7-2438ac5302b1" />
+
 
 
 ### 5.3 Validações Executadas
